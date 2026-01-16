@@ -149,12 +149,12 @@
         Predict operational risk using real-time machine parameters
     </p>
 
-    <form method="POST" action="https://your-render-link.onrender.com/predict" onsubmit="showLoading()">
+    <form method="POST" action="https://industry-machine-failure.onrender.com/predict" onsubmit="showLoading()">
 
-        <div class="field">
+       <div class="field">
     <label>Machine ID</label>
     <input type="number" name="machine_id" required>
-    <small>Typical range: 1 – 50</small>
+    <small>Typical range (training data): 1 – 50</small>
 </div>
 
 <div class="field">
@@ -166,43 +166,43 @@
 <div class="field">
     <label>Vibration</label>
     <input type="number" step="any" name="vibration" required>
-    <small>Observed range: -17.09 – 113.80</small>
+    <small>Observed range: -17.09 – 113.80 (sensor units)</small>
 </div>
 
 <div class="field">
     <label>Humidity (%)</label>
     <input type="number" step="any" name="humidity" required>
-    <small>Observed range: 30 – 80 %</small>
+    <small>Observed range: 30% – 80%</small>
 </div>
 
 <div class="field">
     <label>Pressure</label>
     <input type="number" step="any" name="pressure" required>
-    <small>Observed range: 1 – 5</small>
+    <small>Observed range: 1 – 5 (relative units)</small>
 </div>
 
 <div class="field">
     <label>Energy Consumption</label>
     <input type="number" step="any" name="energy_consumption" required>
-    <small>Observed range: 0.5 – 5</small>
+    <small>Observed range: 0.5 – 5 (relative units)</small>
 </div>
 
 <div class="field">
     <label>Machine Status</label>
     <input type="number" name="machine_status" required>
-    <small>Encoded values seen: 0 – 2</small>
+    <small>Encoded values observed: 0 – 2</small>
 </div>
 
 <div class="field">
     <label>Anomaly Flag</label>
     <input type="number" name="anomaly_flag" required>
-    <small>Binary flag: 0 or 1</small>
+    <small>Binary indicator: 0 = No anomaly, 1 = Anomaly</small>
 </div>
 
 <div class="field">
     <label>Predicted Remaining Life</label>
     <input type="number" step="any" name="predicted_remaining_life" required>
-    <small>Observed range: 1 – 499</small>
+    <small>Observed range: 1 – 499 (time units)</small>
 </div>
 
 <div class="field">
@@ -214,8 +214,9 @@
 <div class="field">
     <label>Maintenance Required</label>
     <input type="number" name="maintenance_required" required>
-    <small>Binary flag: 0 or 1</small>
+    <small>Binary indicator: 0 = No, 1 = Yes</small>
 </div>
+
 
 
         <button type="submit">Run Prediction</button>

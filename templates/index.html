@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Machine Health Prediction System</title>
+
+    <style>
+        body {
+            font-family: "Segoe UI", Tahoma, sans-serif;
+            background: #f2f4f7;
+            margin: 0;
+            padding: 0;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 40px auto;
+            background: #ffffff;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 0 18px rgba(0,0,0,0.08);
+        }
+
+        h1 {
+            text-align: center;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #555;
+            margin-bottom: 30px;
+        }
+
+        form {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 18px;
+        }
+
+        .field {
+            display: flex;
+            flex-direction: column;
+        }
+
+        label {
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+
+        input {
+            padding: 10px;
+            font-size: 14px;
+        }
+
+        small {
+            color: #777;
+            font-size: 12px;
+        }
+
+        button {
+            grid-column: span 2;
+            padding: 14px;
+            margin-top: 10px;
+            background: #2563eb;
+            color: #fff;
+            border: none;
+            font-size: 16px;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #1e4ed8;
+        }
+
+        .result {
+            margin-top: 25px;
+            padding: 18px;
+            border-radius: 6px;
+            text-align: center;
+            font-size: 18px;
+            font-weight: 600;
+        }
+
+        .success {
+            background: #ecfdf5;
+            color: #065f46;
+        }
+
+        .error {
+            background: #fef2f2;
+            color: #991b1b;
+        }
+
+        /* Loading overlay */
+        .overlay {
+            display: none;
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(255,255,255,0.85);
+            z-index: 999;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+        }
+
+        .spinner {
+            width: 50px;
+            height: 50px;
+            border: 6px solid #ddd;
+            border-top: 6px solid #2563eb;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        .loading-text {
+            margin-top: 15px;
+            font-size: 15px;
+            color: #333;
+        }
+    </style>
+
+    <script>
+        function showLoading() {
+            document.getElementById("overlay").style.display = "flex";
+        }
+    </script>
+</head>
+<body>
+
+<div class="overlay" id="overlay">
+    <div class="spinner"></div>
+    <div class="loading-text">
+        Model is analyzing machine health…<br>
+        This may take up to a minute.
+    </div>
+</div>
+
+<div class="container">
+    <h1>Machine Health Prediction</h1>
+    <p class="subtitle">
+        Predict operational risk using real-time machine parameters
+    </p>
+
+    <form method="POST" action="/predict" onsubmit="showLoading()">
+
+        <div class="field">
+    <label>Machine ID</label>
+    <input type="number" name="machine_id" required>
+    <small>Typical range: 1 – 50</small>
+</div>
+
+<div class="field">
+    <label>Temperature (°C)</label>
+    <input type="number" step="any" name="temperature" required>
+    <small>Observed range: 35.55 – 121.94 °C</small>
+</div>
+
+<div class="field">
+    <label>Vibration</label>
+    <input type="number" step="any" name="vibration" required>
+    <small>Observed range: -17.09 – 113.80</small>
+</div>
+
+<div class="field">
+    <label>Humidity (%)</label>
+    <input type="number" step="any" name="humidity" required>
+    <small>Observed range: 30 – 80 %</small>
+</div>
+
+<div class="field">
+    <label>Pressure</label>
+    <input type="number" step="any" name="pressure" required>
+    <small>Observed range: 1 – 5</small>
+</div>
+
+<div class="field">
+    <label>Energy Consumption</label>
+    <input type="number" step="any" name="energy_consumption" required>
+    <small>Observed range: 0.5 – 5</small>
+</div>
+
+<div class="field">
+    <label>Machine Status</label>
+    <input type="number" name="machine_status" required>
+    <small>Encoded values seen: 0 – 2</small>
+</div>
+
+<div class="field">
+    <label>Anomaly Flag</label>
+    <input type="number" name="anomaly_flag" required>
+    <small>Binary flag: 0 or 1</small>
+</div>
+
+<div class="field">
+    <label>Predicted Remaining Life</label>
+    <input type="number" step="any" name="predicted_remaining_life" required>
+    <small>Observed range: 1 – 499</small>
+</div>
+
+<div class="field">
+    <label>Downtime Risk</label>
+    <input type="number" step="any" name="downtime_risk" required>
+    <small>Probability-like value: 0 – 1</small>
+</div>
+
+<div class="field">
+    <label>Maintenance Required</label>
+    <input type="number" name="maintenance_required" required>
+    <small>Binary flag: 0 or 1</small>
+</div>
+
+
+        <button type="submit">Run Prediction</button>
+    </form>
+
+    {% if prediction is not none %}
+        <div class="result success">
+            Prediction Result: {{ prediction }}
+        </div>
+    {% endif %}
+
+    {% if error %}
+        <div class="result error">
+            Error: {{ error }}
+        </div>
+    {% endif %}
+</div>
+
+</body>
+</html>
